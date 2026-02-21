@@ -1,0 +1,55 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Enhance security analysis with comprehensive risk categories and detailed probability reporting",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Enhance ScamReport component to display all risk category probability percentages in an organized, scannable format with visual indicators for each category",
+      "acceptanceCriteria": [
+        "Report displays individual probability percentages for all 9 risk categories",
+        "Each category shows its specific risk percentage with visual indicators",
+        "Categories are organized in a clear, hierarchical layout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ScamReport.tsx",
+          "operation": "modify",
+          "description": "Enhance component to parse and display individual probability percentages for all 9 risk categories (URL structure, domain legitimacy, phishing patterns, email authentication, payment fraud, SSL security, brand impersonation, suspicious redirects, scam language) from the updated backend analysisDetails structure. Add a dedicated risk categories section with visual progress indicators for each category, organized in a grid or card layout. Each category should display its name, percentage value, and visual indicator (progress bar or circular indicator) with color coding based on risk level. Maintain existing RiskFactorChart and DomainTimeline components functionality as required by constraints."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add prominent Safe/Unsafe verdict display at the top of the report with clear visual distinction using color coding (green for safe, yellow for medium risk, red for unsafe)",
+      "acceptanceCriteria": [
+        "Report shows prominent Safe/Unsafe verdict above risk score",
+        "Uses green for safe (low risk), yellow for medium risk, red for unsafe (high risk)",
+        "Verdict is immediately visible and unambiguous"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ScamReport.tsx",
+          "operation": "modify",
+          "description": "Add a prominent verdict banner at the top of the report component displaying 'SAFE', 'MEDIUM RISK', or 'UNSAFE' based on the final weighted risk score. Implement color coding: green background/text for safe (0-33% risk), yellow/amber for medium risk (34-66%), and red for unsafe (67-100%). Use large, bold typography and ensure the verdict is positioned above the risk score display for immediate visibility. Consider using a Card or Alert component from shadcn/ui for consistent styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Display the final weighted risk score percentage prominently in the report header with clear labeling and visual emphasis",
+      "acceptanceCriteria": [
+        "Final risk score percentage is displayed prominently in large, bold text",
+        "Score includes percentage symbol and clear label",
+        "Positioned near the Safe/Unsafe verdict for immediate visibility"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ScamReport.tsx",
+          "operation": "modify",
+          "description": "Enhance the risk score display in the report header to show the final weighted risk score percentage in large, bold typography with clear labeling such as 'Overall Risk Score: X%'. Position this prominently below or adjacent to the Safe/Unsafe verdict added in REQ-12. Use visual emphasis through font size (text-4xl or larger), font weight (font-bold), and potentially a circular progress indicator or large badge to make the percentage immediately scannable. Ensure the display reads the final weighted risk score from the backend response structure."
+        }
+      ]
+    }
+  ]
+}

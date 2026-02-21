@@ -1,0 +1,110 @@
+import Time "mo:core/Time";
+import Map "mo:core/Map";
+import Principal "mo:core/Principal";
+import Runtime "mo:core/Runtime";
+import Array "mo:core/Array";
+import Iter "mo:core/Iter";
+import Int "mo:core/Int";
+import Order "mo:core/Order";
+import Text "mo:core/Text";
+
+actor {
+  type ScanResult = {
+    url : Text;
+    scamProbability : Nat;
+    analysisDetails : Text;
+    timestamp : Time.Time;
+    user : Principal;
+  };
+
+  module ScanResult {
+    public func compare(a : ScanResult, b : ScanResult) : Order.Order {
+      switch (Int.compare(a.timestamp, b.timestamp)) {
+        case (#equal) {
+          Text.compare(a.url, b.url);
+        };
+        case (order) { order };
+      };
+    };
+  };
+
+  let scanResultsMap = Map.empty<Principal, [ScanResult]>();
+
+  // Simulate URL analysis
+  func analyzeUrl(url : Text) : (Nat, Text) {
+    if (url.contains(#text("suspicious"))) {
+      (80, "Suspicious domain detected. ");
+    } else { (20, "Domain appears safe. ") };
+  };
+
+  // Simulate content analysis
+  func analyzeContent(content : Text) : (Nat, Text) {
+    if (content.contains(#text("urgent"))) {
+      (70, "Urgent language detected. ");
+    } else { (30, "Content appears normal. ") };
+  };
+
+  // Main scam check function
+  public shared ({ caller }) func checkForScam(url : Text, content : Text) : async {
+    scamProbability : Nat;
+    analysisDetails : Text;
+    timestamp : Time.Time;
+    user : Principal;
+  } {
+    let (urlScore, urlAnalysis) = analyzeUrl(url);
+    let (contentScore, contentAnalysis) = analyzeContent(content);
+    let scamProbability = (urlScore + contentScore) / 2;
+    let analysisDetails = urlAnalysis # contentAnalysis;
+    let timestamp = Time.now();
+    let user = caller;
+    let result : ScanResult = {
+      url;
+      scamProbability;
+      analysisDetails;
+      timestamp;
+      user;
+    };
+    let existingResults = switch (scanResultsMap.get(caller)) {
+      case (null) { [] };
+      case (?results) { results };
+    };
+    scanResultsMap.add(caller, existingResults.concat([result]));
+    result;
+  };
+
+  public query ({ caller }) func getUserScanHistory() : async [ScanResult] {
+    switch (scanResultsMap.get(caller)) {
+      case (null) { Runtime.trap("No scan history found for user") };
+      case (?results) { results.sort() };
+    };
+  };
+
+  public query ({ caller }) func getScanProbability(url : Text) : async Nat {
+    switch (scanResultsMap.get(caller)) {
+      case (null) { Runtime.trap("No scan history found for user") };
+      case (?results) {
+        switch (results.find(func(result) { result.url == url })) {
+          case (null) { Runtime.trap("No scan found for url " # url) };
+          case (?result) { result.scamProbability };
+        };
+      };
+    };
+  };
+
+  public shared ({ caller }) func cleanUpExpiredScanResults(expirationTime : Time.Time) : async () {
+    let expiredResults = scanResultsMap.filter(
+      func(_user, results) {
+        results.any(
+          func(result) {
+            result.timestamp < expirationTime;
+          }
+        );
+      }
+    );
+    expiredResults.keys().forEach(
+      func(user) {
+        scanResultsMap.remove(user);
+      }
+    );
+  };
+};

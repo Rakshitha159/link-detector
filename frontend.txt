@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, ThemeProvider, ScanResultProvider context wrapper, and route definitions for dashboard, report, and history pages.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component that provides consistent page structure with Header, main content area, and Footer across all pages.",
+  "frontend/src/components/Header.tsx": "Application header with JobLinkGuard branding, navigation links to Scan and History pages, and authentication button.",
+  "frontend/src/components/AuthButton.tsx": "Authentication button component that handles Internet Identity login/logout with dropdown menu showing truncated principal when authenticated.",
+  "frontend/src/components/Footer.tsx": "Footer component with copyright, ethical use statement, and Caffeine.ai attribution with UTM tracking.",
+  "frontend/src/components/ScanForm.tsx": "Job link scanning form with validated inputs for URL, job title, company name, and optional context, featuring loading states and error handling.",
+  "frontend/src/components/ScamReport.tsx": "Comprehensive security analysis report component displaying prominent Safe/Unsafe verdict banner with color-coded styling, large overall risk score percentage (67%+ unsafe, 34-66% medium, <34% safe), detailed grid of 9 individual risk categories with probability percentages and custom progress bar visualizations, plus existing verification checks and recommendations sections.",
+  "frontend/src/components/RiskFactorChart.tsx": "Visual bar chart component showing breakdown of risk factors (URL analysis, content quality, domain trust) with color-coded progress bars.",
+  "frontend/src/components/DomainTimeline.tsx": "Timeline visualization component displaying verification steps performed during analysis with status indicators.",
+  "frontend/src/pages/Dashboard.tsx": "Main landing page with hero section and scan form that constructs a complete ScanResult object (including the url field) before storing in context and navigating to report page.",
+  "frontend/src/pages/Report.tsx": "Report display page that retrieves scan result from context and renders the ScamReport component with navigation back to dashboard.",
+  "frontend/src/pages/History.tsx": "Scan history page that retrieves results from context when viewing a report, displaying authenticated user's previous scans in a responsive grid.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including useScanLink mutation and useGetScanHistory query with proper error handling.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining security-focused theme with teal/green success colors, warm orange warnings, and accessibility-focused focus states.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom color palette emphasizing security and trust, Inter font family, and extended design tokens for success and warning colors.",
+  "frontend/src/contexts/ScanResultContext.tsx": "React Context provider for sharing scan result data between Dashboard and Report pages, avoiding router state limitations.",
+  "frontend/src/components/ui/progress.tsx": "Progress bar component with customizable indicator styling support for color-coded risk level visualization."
+}

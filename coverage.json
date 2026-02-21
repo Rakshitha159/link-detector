@@ -1,0 +1,133 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T05:45:59.208Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 13,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement comprehensive URL structure analysis in the backend that examines protocol, domain components, path structure, query parameters, and suspicious patterns, returning a probability percentage for URL-based risks",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Update backend to return a structured security report containing individual probability percentages for each risk category (URL structure, domain legitimacy, phishing, email authentication, payment fraud, SSL security, brand impersonation, redirects, scam language) along with a weighted final risk score",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Enhance ScamReport component to display all risk category probability percentages in an organized, scannable format with visual indicators for each category",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ScamReport.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ScamReport.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Add prominent Safe/Unsafe verdict display at the top of the report with clear visual distinction using color coding (green for safe, yellow for medium risk, red for unsafe)",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ScamReport.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ScamReport.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Display the final weighted risk score percentage prominently in the report header with clear labeling and visual emphasis",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ScamReport.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ScamReport.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Add domain legitimacy verification that checks domain age, registration details, reputation databases, and WHOIS information, returning a probability percentage for domain trust",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement phishing pattern detection that identifies common phishing indicators including urgency language, credential requests, suspicious forms, and spoofed branding, returning a probability percentage",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Add email sender authenticity analysis that checks SPF, DKIM, and DMARC records when email context is provided, returning a probability percentage for email authentication risk",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement payment fraud detection that identifies suspicious payment requests, unusual payment methods, and financial scam indicators, returning a probability percentage",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Add SSL security verification that checks certificate validity, encryption strength, issuer trust, and HTTPS implementation, returning a probability percentage for SSL/TLS security risk",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement brand impersonation detection that identifies attempts to spoof legitimate companies, job boards, or recruitment platforms, returning a probability percentage",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Add suspicious redirect detection that analyzes redirect chains, identifies hidden redirects, and flags unusual navigation patterns, returning a probability percentage",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement scam language analysis that detects common scam phrases, urgency tactics, too-good-to-be-true offers, and manipulative language patterns, returning a probability percentage",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/http-outcalls/outcall.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/ScamReport.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
